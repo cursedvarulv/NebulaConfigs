@@ -32,6 +32,10 @@ cors_domains =
 [file_manager]
 enable_object_processing = True
 
+[spoolman]
+server = http://192.168.50.234:8083/spoolman
+sync_rate = 5
+
 [power Auto Lights]
 type = klipper_device
 object_name = gcode_macro SET_AUTO_LIGHTS
@@ -116,6 +120,12 @@ is_system_service = False
 origin = https://github.com/Cartographer3D/cartographer_firmware.git
 primary_branch = main
 
+[update_manager katapult]
+type = git_repo
+path = ~/katapult
+origin = https://github.com/Arksine/katapult.git
+is_system_service = False
+
 [update_manager Klippain-ShakeTune]
 type = git_repo
 origin = https://github.com/Frix-x/klippain-shaketune.git
@@ -134,4 +144,13 @@ origin = https://github.com/andrewmcgr/klipper_tmc_autotune.git
 managed_services = klipper
 primary_branch = main
 install_script = install.sh
+
+[update_manager KlipperScreen]
+type = git_repo
+path = ~/KlipperScreen
+origin = https://github.com/KlipperScreen/KlipperScreen.git
+virtualenv = ~/.KlipperScreen-env
+requirements = scripts/KlipperScreen-requirements.txt
+system_dependencies = scripts/system-dependencies.json
+managed_services = KlipperScreen
 
